@@ -1,5 +1,6 @@
 package com.example.roketappui.nav
 
+import MoreScreen
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
@@ -12,9 +13,10 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.roketappui.SplashScreen.More
-import com.example.roketappui.ui.sereen.HomeScreen
 
+
+import com.example.roketappui.ui.sereen.HomeScreen
+import com.example.roketappui.ui.sereen.RocketHeader
 
 
 import kotlinx.coroutines.launch
@@ -70,6 +72,8 @@ fun AppDrawerWithBottomBar(navController: NavController) {
             }
         }
     ) {
+
+
         Scaffold(
             topBar = {
                 TopAppBar(
@@ -82,6 +86,8 @@ fun AppDrawerWithBottomBar(navController: NavController) {
                         }
                     }
                 )
+
+                RocketHeader()
             },
             bottomBar = {
                 BottomNavBar(navController)
@@ -112,7 +118,8 @@ fun AppDrawerWithBottomBar(navController: NavController) {
                 }
 
                 composable(Routes.More.route) {
-                    More()
+                    MoreScreen(navController,drawerState)
+
                 }
 
             }
