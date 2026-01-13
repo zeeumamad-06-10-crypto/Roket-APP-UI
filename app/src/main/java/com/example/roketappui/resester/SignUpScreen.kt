@@ -1,4 +1,4 @@
-package com.example.roketappui.nav
+package com.example.roketappui.resester
 
 
 
@@ -6,6 +6,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.*
@@ -15,13 +16,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import com.example.roketappui.nav.Routes
 
 
 @Composable
-fun SigningInScreen(navController: NavController) {
+fun SignUpScreen(navController: NavController) {
 
+    var name by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
+    var confirmPassword by remember { mutableStateOf("") }
 
     Box(
         modifier = Modifier
@@ -34,17 +38,29 @@ fun SigningInScreen(navController: NavController) {
             modifier = Modifier.fillMaxSize()
         ) {
             Text(
-                text = "Sign In",
+                text = "Sign Up",
                 style = MaterialTheme.typography.headlineMedium,
                 modifier = Modifier.padding(bottom = 32.dp)
             )
+
+            // Name
+            OutlinedTextField(
+                value = name,
+                onValueChange = { name = it },
+                label = { Text("Full Name") },
+                leadingIcon = { Icon(Icons.Default.Person, contentDescription = "Name") },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
 
             // Email
             OutlinedTextField(
                 value = email,
                 onValueChange = { email = it },
                 label = { Text("Email") },
-                leadingIcon = { Icon(Icons.Default.Person, contentDescription = "Email") },
+                leadingIcon = { Icon(Icons.Default.Email, contentDescription = "Email") },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -62,40 +78,42 @@ fun SigningInScreen(navController: NavController) {
                 modifier = Modifier.fillMaxWidth()
             )
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(16.dp))
 
-            // Forgot Password
-            Text(
-                text = "Forgot Password?",
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier
-                    .align(Alignment.End)
-                    .clickable { /* TODO: Navigate to Forgot Password */ }
+            // Confirm Password
+            OutlinedTextField(
+                value = confirmPassword,
+                onValueChange = { confirmPassword = it },
+                label = { Text("Confirm Password") },
+                leadingIcon = { Icon(Icons.Default.Lock, contentDescription = "Confirm Password") },
+                visualTransformation = PasswordVisualTransformation(),
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth()
             )
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // Sign In Button
+            // Sign Up Button
             Button(
-                onClick = { /* TODO: Sign In action */ },
+                onClick = { /* TODO: Sign Up logic */ },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(50.dp),
                 shape = RoundedCornerShape(8.dp)
             ) {
-                Text(text = "Sign In")
+                Text(text = "Sign Up")
             }
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Sign Up link
+            // Sign In link
             Row {
-                Text(text = "Don't have an account? ")
+                Text(text = "Already have an account? ")
                 Text(
-                    text = "Sign Up",
+                    text = "Sign In",
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.clickable {
-                        navController.navigate(Routes.SignUp.route)
+                        navController.navigate(Routes.SignIn.route)
                     }
                 )
             }
